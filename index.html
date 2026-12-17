@@ -1310,7 +1310,7 @@
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby1Wu0LmPNkId9LGl-h52bDwlBFB4xTwnNuqHmuJ7GW6weIBuaIc5XZ3vUt_ZGlqVGy/exec';
     const WHATSAPP_BOOKING = '584248701904';
     const DJ_PIN_CODE = '1608';
-    const STORAGE_KEY = 'alexguerra_bookings_v1';
+    const STORAGE_KEY = 'alexguerra_bookings_v2';
 
     const reserva = {
         evento: '',
@@ -1357,13 +1357,13 @@
     function normalizarReserva(item) {
         return {
             id: String(item.id || Date.now()),
-            fecha: normalizarFechaISO(item.fecha),
-            hora: String(item.hora || 'Por definir'),
-            evento: String(item.evento || 'Evento'),
-            lugar: String(item.lugar || '-'),
-            cliente: String(item.cliente || '-'),
-            telefono: String(item.telefono || '-'),
-            estado: String(item.estado || 'pendiente').toLowerCase()
+            fecha: normalizarFechaISO(item.fecha || item.date || ''),
+            hora: String(item.hora || item.time || 'Por definir'),
+            evento: String(item.evento || item.service || 'Evento'),
+            lugar: String(item.lugar || item.note || '-'),
+            cliente: String(item.cliente || item.name || '-'),
+            telefono: String(item.telefono || item.phone || '-'),
+            estado: String(item.estado || item.status || 'pendiente').toLowerCase()
         };
     }
 
@@ -1371,18 +1371,35 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(reservasGuardadas));
     }
 
-    async function enviarSheets(payload) {
-        if (!APPS_SCRIPT_URL) return;
-        try {
-            await fetch(APPS_SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-            });
-        } catch (err) {
+    function enviarSheets(payload) {
+        if (!APPS_SCRIPT_URL) return Promise.resolve();
+
+        const b = payload.booking || {};
+        const enrichedPayload = {
+            ...payload,
+            id: payload.id || b.id || '',
+            status: payload.status || payload.estado || b.estado || '',
+            estado: payload.estado || payload.status || b.estado || '',
+            booking: payload.booking ? {
+                ...b,
+                name: b.cliente || b.name || '',
+                phone: b.telefono || b.phone || '',
+                service: b.evento || b.service || '',
+                date: b.fecha || b.date || '',
+                time: b.hora || b.time || '',
+                note: b.lugar || b.note || '',
+                status: b.estado || b.status || 'pendiente'
+            } : undefined
+        };
+
+        return fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(enrichedPayload)
+        }).catch(err => {
             console.warn('Error enviando a Google Sheets:', err);
-        }
+        });
     }
 
     window.addEventListener('load', async () => {
