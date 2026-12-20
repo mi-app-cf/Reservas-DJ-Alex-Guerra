@@ -1459,8 +1459,13 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
         });
-        if (!res.ok) throw new Error('Error HTTP en Apps Script');
-        return await res.json();
+        const texto = await res.text();
+        let data = null;
+        try { data = JSON.parse(texto); } catch (_) {}
+        if (!res.ok || (data && data.ok === false)) {
+            throw new Error((data && data.error) || texto.slice(0, 140) || 'Error HTTP en Apps Script');
+        }
+        return data;
     }
 
     async function fetchReservasDJ(pin) {
@@ -1520,8 +1525,7 @@
                 estado: estadoVal
             };
             if (tieneUrlAppsScript()) {
-                const data = await enviarAppsScript(payload);
-                if (data && data.ok === false) throw new Error(data.error || 'Error');
+                await enviarAppsScript(payload);
             } else {
                 const res = await fetch('/dj/reservas', {
                     method: 'POST',
@@ -1536,7 +1540,7 @@
             document.getElementById('djNuevoLugar').value = '';
             await refrescarReservasDJ();
         } catch (err) {
-            alert('No se pudo agregar la fecha.');
+            alert('❌ ' + (err && err.message ? err.message : 'No se pudo agregar la fecha.'));
         }
     }
 
@@ -1580,8 +1584,7 @@
         if (!pinDJ) return;
         try {
             if (tieneUrlAppsScript()) {
-                const data = await enviarAppsScript({ action: 'update_status', pin: pinDJ, id, estado: nuevoEstado });
-                if (data && data.ok === false) throw new Error(data.error || 'Error');
+                await enviarAppsScript({ action: 'update_status', pin: pinDJ, id, estado: nuevoEstado });
             } else {
                 const res = await fetch(`/dj/reservas/${id}`, {
                     method: 'PATCH',
@@ -1592,7 +1595,7 @@
             }
             await refrescarReservasDJ();
         } catch (err) {
-            alert('No se pudo actualizar el estado de la reserva.');
+            alert('❌ ' + (err && err.message ? err.message : 'No se pudo actualizar el estado de la reserva.'));
         }
     }
 
@@ -1601,8 +1604,7 @@
         if (!confirm('¿Eliminar esta fecha/reserva de forma permanente?')) return;
         try {
             if (tieneUrlAppsScript()) {
-                const data = await enviarAppsScript({ action: 'delete', pin: pinDJ, id });
-                if (data && data.ok === false) throw new Error(data.error || 'Error');
+                await enviarAppsScript({ action: 'delete', pin: pinDJ, id });
             } else {
                 const res = await fetch(`/dj/reservas/${id}`, {
                     method: 'DELETE',
@@ -1612,7 +1614,7 @@
             }
             await refrescarReservasDJ();
         } catch (err) {
-            alert('No se pudo eliminar la reserva.');
+            alert('❌ ' + (err && err.message ? err.message : 'No se pudo eliminar la reserva.'));
         }
     }
 
@@ -1767,8 +1769,7 @@
 
         try {
             if (tieneUrlAppsScript()) {
-                const data = await enviarAppsScript(payload);
-                if (data && data.ok === false) throw new Error(data.error || 'Error en Apps Script');
+                await enviarAppsScript(payload);
             } else {
                 const respuesta = await fetch('/reservas', {
                     method: 'POST',
@@ -1796,7 +1797,7 @@
                 delete btn.dataset.morphing;
             }, 'RESERVANDO FECHAS...');
         } catch (error) {
-            alert('❌ Error conectando con el servidor. Verifica tu URL de Apps Script o servidor.');
+            alert('❌ ' + (error && error.message ? error.message : 'Error conectando con el servidor.'));
             btn.classList.remove('is-loading');
             btn.disabled = false;
             delete btn.dataset.morphing;
