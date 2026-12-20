@@ -65,7 +65,6 @@
             }
         }
 
-        /* BOTÓN MORPH TO LOADER */
         .btn-morph {
             position: relative;
             overflow: hidden;
@@ -125,7 +124,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* CORTINA DE TRANSICIÓN */
         .curtain {
             position: absolute;
             inset: 0;
@@ -188,7 +186,6 @@
             color: var(--lime);
         }
 
-        /* SPLASH */
         .splash {
             position: absolute;
             inset: 0;
@@ -261,7 +258,6 @@
             to { opacity: 1; transform: scale(1); }
         }
 
-        /* HEADER */
         .topbar {
             display: flex;
             justify-content: space-between;
@@ -301,7 +297,6 @@
             border-bottom: 2px solid var(--lime);
         }
 
-        /* PANTALLAS */
         .screen {
             display: none;
             flex: 1;
@@ -320,7 +315,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* HERO */
         .hero-stage {
             position: relative;
             flex: 1;
@@ -413,7 +407,6 @@
             line-height: 1.02;
         }
 
-        /* PROGRESO */
         .progress-track {
             width: 100%;
             height: 4px;
@@ -512,7 +505,6 @@
             flex-shrink: 0;
         }
 
-        /* PASO 1: EVENTOS (SEPARACIÓN COMPACTA Y UNIFORME) */
         .option-list {
             display: flex;
             flex-direction: column;
@@ -531,19 +523,13 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .option-card:hover {
-            background: var(--bg-card-hover);
-        }
+        .option-card:hover { background: var(--bg-card-hover); }
         .option-card.selected {
             border-color: var(--lime);
             background: rgba(158, 255, 0, 0.12);
             box-shadow: 0 0 18px rgba(158, 255, 0, 0.16);
         }
-        .option-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+        .option-left { display: flex; align-items: center; gap: 10px; }
         .option-icon {
             width: 30px;
             height: 30px;
@@ -556,17 +542,8 @@
             font-size: 0.92rem;
             flex-shrink: 0;
         }
-        .option-title {
-            font-weight: 800;
-            font-size: 0.84rem;
-            line-height: 1.15;
-        }
-        .option-sub {
-            font-size: 0.67rem;
-            color: var(--text-muted);
-            margin-top: 1px;
-            line-height: 1.2;
-        }
+        .option-title { font-weight: 800; font-size: 0.84rem; line-height: 1.15; }
+        .option-sub { font-size: 0.67rem; color: var(--text-muted); margin-top: 1px; line-height: 1.2; }
         .option-check {
             width: 19px;
             height: 19px;
@@ -585,7 +562,6 @@
             color: #0b0d0b;
         }
 
-        /* CALENDARIO */
         .calendar-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
@@ -606,10 +582,7 @@
             text-transform: uppercase;
             color: var(--lime);
         }
-        .cal-nav-btns {
-            display: flex;
-            gap: 6px;
-        }
+        .cal-nav-btns { display: flex; gap: 6px; }
         .cal-btn {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid var(--border-subtle);
@@ -759,7 +732,6 @@
             color: #0b0d0b;
         }
 
-        /* TICKET */
         .vip-ticket {
             background: linear-gradient(160deg, #1b2216 0%, #121412 100%);
             border: 1.5px solid rgba(158, 255, 0, 0.45);
@@ -813,7 +785,6 @@
         .vip-row span { color: var(--text-muted); flex-shrink: 0; }
         .vip-row strong { color: #ffffff; text-align: right; max-width: 66%; }
 
-        /* PANEL DJ */
         .dj-add-card {
             background: var(--bg-card);
             border: 1px solid rgba(158, 255, 0, 0.35);
@@ -1014,7 +985,6 @@
         </nav>
     </header>
 
-    <!-- PANTALLA 0: PORTADA -->
     <section class="screen active" id="screen0">
         <div class="hero-stage">
             <div class="hero-lime-corner"></div>
@@ -1031,7 +1001,6 @@
         </button>
     </section>
 
-    <!-- PANTALLA 1: EVENTO -->
     <section class="screen" id="screen1">
         <div class="progress-track"><div class="progress-fill" style="width: 25%;"></div></div>
         <div class="step-label">Paso 1 / 4</div>
@@ -1105,7 +1074,6 @@
         </button>
     </section>
 
-    <!-- PANTALLA 2: CALENDARIO -->
     <section class="screen" id="screen2">
         <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
         <div class="step-label">Paso 2 / 4</div>
@@ -1167,7 +1135,6 @@
         </button>
     </section>
 
-    <!-- PANTALLA 3: DATOS -->
     <section class="screen" id="screen3">
         <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
         <div class="step-label">Paso 3 / 4</div>
@@ -1195,7 +1162,6 @@
         </button>
     </section>
 
-    <!-- PANTALLA 4: REVISIÓN -->
     <section class="screen" id="screen4">
         <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
         <div class="step-label">Paso 4 / 4</div>
@@ -1231,7 +1197,6 @@
         </button>
     </section>
 
-    <!-- PANTALLA 5: ÉXITO -->
     <section class="screen" id="screen5">
         <div class="success-circle">✓</div>
         <h2 class="success-title" id="successTitle">¡LISTO!</h2>
@@ -1257,7 +1222,6 @@
         </button>
     </section>
 
-    <!-- PANTALLA 6: PANEL DEL DJ -->
     <section class="screen" id="screen6">
         <div class="step-label">Acceso Privado</div>
         <h2 class="section-heading">Panel del DJ</h2>
@@ -1304,8 +1268,8 @@
 
 <script>
     const WHATSAPP_BOOKING = '584248701904';
-    // Pega aquí tu URL /exec de Google Apps Script si sirves el HTML fuera de Apps Script
-    const APPS_SCRIPT_URL = '';
+    // PEGA AQUÍ TU URL /exec DE GOOGLE APPS SCRIPT
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/TU_ID_AQUI/exec';
 
     const reserva = {
         evento: '',
@@ -1328,6 +1292,10 @@
         'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
         'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
     ];
+
+    function tieneUrlAppsScript() {
+        return Boolean(APPS_SCRIPT_URL && APPS_SCRIPT_URL.includes('/exec') && !APPS_SCRIPT_URL.includes('TU_ID_AQUI'));
+    }
 
     async function morphAction(btn, fn, opts = {}) {
         if (!btn || btn.dataset.morphing === '1') return;
@@ -1426,7 +1394,7 @@
 
     async function cargarDisponibilidad() {
         try {
-            const url = APPS_SCRIPT_URL
+            const url = tieneUrlAppsScript()
                 ? `${APPS_SCRIPT_URL}?action=disponibilidad`
                 : '/disponibilidad';
             const res = await fetch(url);
@@ -1486,8 +1454,18 @@
         irInicio();
     }
 
+    async function enviarAppsScript(payload) {
+        const res = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('Error HTTP en Apps Script');
+        return await res.json();
+    }
+
     async function fetchReservasDJ(pin) {
-        if (APPS_SCRIPT_URL) {
+        if (tieneUrlAppsScript()) {
             const res = await fetch(`${APPS_SCRIPT_URL}?pin=${encodeURIComponent(pin)}`);
             if (!res.ok) throw new Error('Error consultando panel DJ');
             const data = await res.json();
@@ -1542,14 +1520,17 @@
                 telefono: '-',
                 estado: estadoVal
             };
-            const res = await fetch(APPS_SCRIPT_URL || '/dj/reservas', {
-                method: 'POST',
-                headers: APPS_SCRIPT_URL
-                    ? { 'Content-Type': 'text/plain;charset=utf-8' }
-                    : { 'Content-Type': 'application/json', 'x-dj-pin': pinDJ },
-                body: JSON.stringify(payload)
-            });
-            if (!res.ok) throw new Error('No se pudo agregar la fecha');
+            if (tieneUrlAppsScript()) {
+                const data = await enviarAppsScript(payload);
+                if (data && data.ok === false) throw new Error(data.error || 'Error');
+            } else {
+                const res = await fetch('/dj/reservas', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'x-dj-pin': pinDJ },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('No se pudo agregar la fecha');
+            }
             document.getElementById('djNuevaFecha').value = '';
             document.getElementById('djNuevaHora').value = '';
             document.getElementById('djNuevoEvento').value = '';
@@ -1599,20 +1580,17 @@
     async function actualizarEstadoReserva(id, nuevoEstado) {
         if (!pinDJ) return;
         try {
-            const url = APPS_SCRIPT_URL || `/dj/reservas/${id}`;
-            const method = APPS_SCRIPT_URL ? 'POST' : 'PATCH';
-            const res = await fetch(url, {
-                method,
-                headers: APPS_SCRIPT_URL
-                    ? { 'Content-Type': 'text/plain;charset=utf-8' }
-                    : { 'Content-Type': 'application/json', 'x-dj-pin': pinDJ },
-                body: JSON.stringify(
-                    APPS_SCRIPT_URL
-                        ? { action: 'update_status', pin: pinDJ, id, estado: nuevoEstado }
-                        : { estado: nuevoEstado }
-                )
-            });
-            if (!res.ok) throw new Error('No se pudo actualizar');
+            if (tieneUrlAppsScript()) {
+                const data = await enviarAppsScript({ action: 'update_status', pin: pinDJ, id, estado: nuevoEstado });
+                if (data && data.ok === false) throw new Error(data.error || 'Error');
+            } else {
+                const res = await fetch(`/dj/reservas/${id}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json', 'x-dj-pin': pinDJ },
+                    body: JSON.stringify({ estado: nuevoEstado })
+                });
+                if (!res.ok) throw new Error('No se pudo actualizar');
+            }
             await refrescarReservasDJ();
         } catch (err) {
             alert('No se pudo actualizar el estado de la reserva.');
@@ -1623,18 +1601,16 @@
         if (!pinDJ) return;
         if (!confirm('¿Eliminar esta fecha/reserva de forma permanente?')) return;
         try {
-            const url = APPS_SCRIPT_URL || `/dj/reservas/${id}`;
-            const method = APPS_SCRIPT_URL ? 'POST' : 'DELETE';
-            const res = await fetch(url, {
-                method,
-                headers: APPS_SCRIPT_URL
-                    ? { 'Content-Type': 'text/plain;charset=utf-8' }
-                    : { 'x-dj-pin': pinDJ },
-                body: APPS_SCRIPT_URL
-                    ? JSON.stringify({ action: 'delete', pin: pinDJ, id })
-                    : undefined
-            });
-            if (!res.ok) throw new Error('No se pudo eliminar');
+            if (tieneUrlAppsScript()) {
+                const data = await enviarAppsScript({ action: 'delete', pin: pinDJ, id });
+                if (data && data.ok === false) throw new Error(data.error || 'Error');
+            } else {
+                const res = await fetch(`/dj/reservas/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'x-dj-pin': pinDJ }
+                });
+                if (!res.ok) throw new Error('No se pudo eliminar');
+            }
             await refrescarReservasDJ();
         } catch (err) {
             alert('No se pudo eliminar la reserva.');
@@ -1791,15 +1767,19 @@
         };
 
         try {
-            const respuesta = await fetch(APPS_SCRIPT_URL || '/reservas', {
-                method: 'POST',
-                headers: APPS_SCRIPT_URL
-                    ? { 'Content-Type': 'text/plain;charset=utf-8' }
-                    : { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            if (!respuesta.ok) throw new Error('Error en respuesta del servidor');
-            await respuesta.json();
+            if (tieneUrlAppsScript()) {
+                const data = await enviarAppsScript(payload);
+                if (data && data.ok === false) throw new Error(data.error || 'Error en Apps Script');
+            } else {
+                const respuesta = await fetch('/reservas', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!respuesta.ok) throw new Error('Error en respuesta del servidor');
+                await respuesta.json();
+            }
+
             await cargarDisponibilidad();
 
             const primerNombre = reserva.cliente.split(' ')[0].toUpperCase();
