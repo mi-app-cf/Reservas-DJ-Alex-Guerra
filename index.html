@@ -18,6 +18,14 @@
             --border-subtle: rgba(255, 255, 255, 0.12);
             --danger: #ff4d5a;
             --warning: #ffb800;
+
+            /* Principios de animación */
+            --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --stagger-step: 60ms;
+            --dur-fast: 220ms;
+            --dur-base: 360ms;
+            --dur-slow: 460ms;
         }
 
         * {
@@ -65,19 +73,24 @@
             }
         }
 
+        /* 3. Anticipation: escala a 0.96 en press */
         .btn-morph {
             position: relative;
             overflow: hidden;
             transition:
-                width 0.32s cubic-bezier(0.65, 0, 0.35, 1),
-                min-width 0.32s cubic-bezier(0.65, 0, 0.35, 1),
-                max-width 0.32s cubic-bezier(0.65, 0, 0.35, 1),
-                height 0.32s cubic-bezier(0.65, 0, 0.35, 1),
-                padding 0.32s cubic-bezier(0.65, 0, 0.35, 1),
-                border-radius 0.32s cubic-bezier(0.65, 0, 0.35, 1),
-                transform 0.15s ease,
-                box-shadow 0.25s ease,
-                background 0.25s ease;
+                width 300ms var(--ease-enter),
+                min-width 300ms var(--ease-enter),
+                max-width 300ms var(--ease-enter),
+                height 300ms var(--ease-enter),
+                padding 300ms var(--ease-enter),
+                border-radius 300ms var(--ease-enter),
+                transform 200ms var(--ease-enter),
+                box-shadow 240ms var(--ease-enter),
+                background 240ms var(--ease-enter);
+        }
+        .btn-morph:active,
+        .btn-morph.is-anticipating {
+            transform: scale(0.96);
         }
         .btn-morph .btn-label {
             display: inline-flex;
@@ -85,7 +98,7 @@
             justify-content: center;
             gap: 8px;
             white-space: nowrap;
-            transition: opacity 0.18s ease, transform 0.18s ease;
+            transition: opacity 200ms var(--ease-enter), transform 220ms var(--ease-enter);
         }
         .btn-morph .btn-loader {
             position: absolute;
@@ -97,7 +110,7 @@
             opacity: 0;
             transform: scale(0.4);
             pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.25s ease;
+            transition: opacity 200ms var(--ease-enter), transform 240ms var(--ease-enter);
         }
         .btn-morph.is-loading {
             width: 44px !important;
@@ -118,12 +131,15 @@
         .btn-morph.is-loading .btn-loader {
             opacity: 1;
             transform: scale(1);
-            animation: morphSpin 0.72s linear infinite;
+            animation: morphSpin 500ms var(--ease-enter) infinite;
         }
         @keyframes morphSpin {
-            to { transform: rotate(360deg); }
+            0% { transform: rotate(0deg); }
+            65% { transform: rotate(250deg); }
+            100% { transform: rotate(360deg); }
         }
 
+        /* 5. Overshoot (1.04 -> 1) + 1. Easing */
         .curtain {
             position: absolute;
             inset: 0;
@@ -139,7 +155,7 @@
             padding: 28px;
             text-align: center;
             transform: translateY(100%);
-            transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+            transition: transform var(--dur-slow) var(--ease-enter);
             pointer-events: none;
         }
         .curtain.active {
@@ -161,6 +177,16 @@
             flex-direction: column;
             align-items: center;
             gap: 14px;
+            transform: scale(0.94);
+            opacity: 0;
+        }
+        .curtain.active .curtain-box {
+            animation: springOvershoot var(--dur-slow) var(--ease-spring) forwards;
+        }
+        @keyframes springOvershoot {
+            0% { opacity: 0; transform: scale(0.92); }
+            55% { opacity: 1; transform: scale(1.04); }
+            100% { opacity: 1; transform: scale(1); }
         }
         .curtain-logo {
             width: 225px;
@@ -198,7 +224,7 @@
             padding: 30px;
             text-align: center;
             overflow: hidden;
-            transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease;
+            transition: transform var(--dur-slow) var(--ease-enter), opacity 320ms var(--ease-enter);
         }
         .splash-bg-photo {
             position: absolute;
@@ -240,7 +266,7 @@
             mix-blend-mode: lighten;
             filter: contrast(1.45) brightness(1.2);
             margin-bottom: 14px;
-            animation: zoomIn 0.8s ease-out;
+            animation: zoomIn var(--dur-slow) var(--ease-spring);
         }
         .splash-tag {
             display: inline-block;
@@ -254,8 +280,9 @@
             transform: skewX(-8deg);
         }
         @keyframes zoomIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
+            0% { opacity: 0; transform: scale(0.9); }
+            60% { opacity: 1; transform: scale(1.04); }
+            100% { opacity: 1; transform: scale(1); }
         }
 
         .topbar {
@@ -277,7 +304,9 @@
             mix-blend-mode: lighten;
             filter: contrast(1.45) brightness(1.2);
             cursor: pointer;
+            transition: transform var(--dur-fast) var(--ease-enter);
         }
+        .topbar-logo:active { transform: scale(0.96); }
         .topbar-nav {
             display: flex;
             gap: 12px;
@@ -291,12 +320,15 @@
             cursor: pointer;
             padding-bottom: 3px;
             white-space: nowrap;
+            transition: color var(--dur-fast) var(--ease-enter), transform var(--dur-fast) var(--ease-enter);
         }
+        .topbar-nav span:active { transform: scale(0.96); }
         .topbar-nav span.active {
             color: var(--lime);
             border-bottom: 2px solid var(--lime);
         }
 
+        /* 1. Easing + 4. Follow-through en contenido interno */
         .screen {
             display: none;
             flex: 1;
@@ -305,14 +337,21 @@
             flex-direction: column;
             padding: 10px 16px 14px 16px;
             overflow: hidden;
-            animation: fadeSlide 0.35s ease;
         }
         .screen.active {
             display: flex;
+            animation: screenEnter var(--dur-base) var(--ease-enter) both;
         }
-        @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(10px); }
+        .screen.active > * {
+            animation: followThroughSettle 200ms var(--ease-enter) var(--dur-fast) both;
+        }
+        @keyframes screenEnter {
+            from { opacity: 0; transform: translateY(14px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes followThroughSettle {
+            0% { transform: translateY(8px); }
+            100% { transform: translateY(0); }
         }
 
         .hero-stage {
@@ -371,11 +410,11 @@
             transform: scale(1.08);
             transform-origin: bottom center;
             filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.95));
-            animation: floatDj 4s ease-in-out infinite;
+            animation: floatDj 480ms var(--ease-enter) both;
         }
         @keyframes floatDj {
-            0%, 100% { transform: scale(1.08) translateY(0px); }
-            50% { transform: scale(1.08) translateY(-5px); }
+            from { opacity: 0; transform: scale(1.02) translateY(10px); }
+            to { opacity: 1; transform: scale(1.08) translateY(0px); }
         }
         .hero-caption {
             position: relative;
@@ -419,7 +458,7 @@
             height: 100%;
             width: 25%;
             background: var(--lime);
-            transition: width 0.35s ease;
+            transition: width var(--dur-base) var(--ease-enter);
         }
         .step-label {
             display: inline-block;
@@ -448,11 +487,7 @@
             margin-bottom: 8px;
             flex-shrink: 0;
         }
-        .dj-mini-info {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
+        .dj-mini-info { display: flex; align-items: center; gap: 9px; }
         .dj-mini-avatar {
             width: 34px;
             height: 34px;
@@ -505,6 +540,7 @@
             flex-shrink: 0;
         }
 
+        /* 2. Stagger de 60ms para tarjetas y listas */
         .option-list {
             display: flex;
             flex-direction: column;
@@ -521,9 +557,22 @@
             border-radius: 12px;
             padding: 8px 12px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background var(--dur-fast) var(--ease-enter), border-color var(--dur-fast) var(--ease-enter), transform var(--dur-fast) var(--ease-enter), box-shadow var(--dur-fast) var(--ease-enter);
+        }
+        .screen.active .option-card {
+            animation: cardStaggerIn var(--dur-base) var(--ease-enter) both;
+        }
+        .screen.active .option-card:nth-child(1) { animation-delay: calc(var(--stagger-step) * 0); }
+        .screen.active .option-card:nth-child(2) { animation-delay: calc(var(--stagger-step) * 1); }
+        .screen.active .option-card:nth-child(3) { animation-delay: calc(var(--stagger-step) * 2); }
+        .screen.active .option-card:nth-child(4) { animation-delay: calc(var(--stagger-step) * 3); }
+
+        @keyframes cardStaggerIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .option-card:hover { background: var(--bg-card-hover); }
+        .option-card:active { transform: scale(0.96); }
         .option-card.selected {
             border-color: var(--lime);
             background: rgba(158, 255, 0, 0.12);
@@ -555,6 +604,7 @@
             font-size: 0.68rem;
             font-weight: 900;
             flex-shrink: 0;
+            transition: background var(--dur-fast) var(--ease-enter), border-color var(--dur-fast) var(--ease-enter);
         }
         .option-card.selected .option-check {
             background: var(--lime);
@@ -621,7 +671,9 @@
             color: #e6eae7;
             cursor: pointer;
             border: 1px solid transparent;
+            transition: transform var(--dur-fast) var(--ease-enter), background var(--dur-fast) var(--ease-enter);
         }
+        .cal-day:not(.empty):not(.past):not(.booked):active { transform: scale(0.96); }
         .cal-day.empty { background: transparent; cursor: default; }
         .cal-day.past { opacity: 0.25; cursor: not-allowed; }
         .cal-day.booked {
@@ -676,6 +728,7 @@
             font-weight: 800;
             padding: 3px 8px;
             border-radius: 99px;
+            animation: springOvershoot var(--dur-base) var(--ease-spring) both;
         }
         .date-chip button {
             background: none;
@@ -710,7 +763,7 @@
             font-size: 0.82rem;
             font-weight: 600;
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color var(--dur-fast) var(--ease-enter);
         }
         .modern-input:focus { border-color: var(--lime); }
 
@@ -724,8 +777,9 @@
             font-size: 0.7rem;
             font-weight: 800;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all var(--dur-fast) var(--ease-enter);
         }
+        .time-chip:active { transform: scale(0.96); }
         .time-chip.selected {
             background: var(--lime);
             border-color: var(--lime);
@@ -740,6 +794,9 @@
             margin-bottom: 10px;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
             flex-shrink: 0;
+        }
+        .screen.active .vip-ticket {
+            animation: springOvershoot var(--dur-slow) var(--ease-spring) both;
         }
         .vip-header {
             position: relative;
@@ -850,6 +907,8 @@
             display: flex;
             flex-direction: column;
             gap: 6px;
+            animation: cardStaggerIn var(--dur-base) var(--ease-enter) both;
+            animation-delay: calc(var(--stagger-i, 0) * var(--stagger-step));
         }
         .booking-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .booking-date { font-family: 'Archivo Black', sans-serif; font-size: 0.8rem; color: #ffffff; }
@@ -902,6 +961,9 @@
             box-shadow: 0 0 28px rgba(158, 255, 0, 0.45);
             flex-shrink: 0;
         }
+        .screen.active .success-circle {
+            animation: springOvershoot var(--dur-slow) var(--ease-spring) both;
+        }
         .success-title {
             font-family: 'Archivo Black', sans-serif;
             font-size: 1.8rem;
@@ -935,7 +997,6 @@
             box-shadow: 0 8px 25px rgba(158, 255, 0, 0.3);
             text-decoration: none;
         }
-        .cta-btn:active { transform: scale(0.98); }
         .ghost-btn {
             margin-top: 6px;
             flex-shrink: 0;
@@ -954,6 +1015,54 @@
             align-items: center;
             justify-content: center;
         }
+
+        /* Toast con overshoot */
+        .app-toast {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 20px;
+            z-index: 120;
+            background: #171c16;
+            border: 1.5px solid rgba(158, 255, 0, 0.55);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px) scale(0.96);
+            transition: opacity 220ms var(--ease-enter), transform 220ms var(--ease-enter);
+        }
+        .app-toast.show {
+            opacity: 1;
+            pointer-events: auto;
+            animation: toastOvershoot 360ms var(--ease-spring) forwards;
+        }
+        @keyframes toastOvershoot {
+            0% { opacity: 0; transform: translateY(10px) scale(0.94); }
+            60% { opacity: 1; transform: translateY(0) scale(1.04); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Respetar prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                animation-delay: 0ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .btn-morph:active,
+            .btn-morph.is-anticipating,
+            .option-card:active,
+            .time-chip:active {
+                transform: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -969,13 +1078,15 @@
         </div>
     </div>
 
-    <div class="curtain" id="curtain">
+    <div class="curtain" id="curtain" role="dialog" aria-live="polite">
         <div class="curtain-box">
             <img class="curtain-logo" src="https://drive.google.com/thumbnail?id=1lQJ5aDJyxi2r_tKbkWbMwc0rZedzoGun&sz=w800" alt="DJ Alex Guerra">
             <div class="curtain-line"></div>
             <div class="curtain-status" id="curtainStatus">RESERVANDO FECHA...</div>
         </div>
     </div>
+
+    <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
 
     <header class="topbar">
         <img class="topbar-logo" src="https://drive.google.com/thumbnail?id=1lQJ5aDJyxi2r_tKbkWbMwc0rZedzoGun&sz=w800" alt="DJ Alex Guerra">
@@ -1085,11 +1196,11 @@
             <div class="cal-top">
                 <span class="cal-month-title" id="calMonthTitle">DICIEMBRE 2026</span>
                 <div class="cal-nav-btns">
-                    <button class="cal-btn btn-morph" onclick="morphAction(this, () => cambiarMes(-1), { delay: 140 })">
+                    <button class="cal-btn btn-morph" onclick="morphAction(this, () => cambiarMes(-1), { delay: 220 })">
                         <span class="btn-label">‹</span>
                         <span class="btn-loader"></span>
                     </button>
-                    <button class="cal-btn btn-morph" onclick="morphAction(this, () => cambiarMes(1), { delay: 140 })">
+                    <button class="cal-btn btn-morph" onclick="morphAction(this, () => cambiarMes(1), { delay: 220 })">
                         <span class="btn-label">›</span>
                         <span class="btn-loader"></span>
                     </button>
@@ -1156,7 +1267,7 @@
             <span class="btn-label"><span>Revisar reserva</span><span>→</span></span>
             <span class="btn-loader"></span>
         </button>
-        <button class="ghost-btn btn-morph" onclick="morphAction(this, () => irPaso(2), { delay: 160 })">
+        <button class="ghost-btn btn-morph" onclick="morphAction(this, () => irPaso(2), { delay: 220 })">
             <span class="btn-label">← Volver</span>
             <span class="btn-loader"></span>
         </button>
@@ -1191,7 +1302,7 @@
             <span class="btn-label"><span>Confirmar reserva</span><span>→</span></span>
             <span class="btn-loader"></span>
         </button>
-        <button class="ghost-btn btn-morph" onclick="morphAction(this, () => irPaso(3), { delay: 160 })">
+        <button class="ghost-btn btn-morph" onclick="morphAction(this, () => irPaso(3), { delay: 220 })">
             <span class="btn-label">← Editar datos</span>
             <span class="btn-loader"></span>
         </button>
@@ -1216,7 +1327,7 @@
             <span class="btn-loader"></span>
         </a>
 
-        <button class="ghost-btn btn-morph" onclick="morphAction(this, irInicio, { delay: 160 })">
+        <button class="ghost-btn btn-morph" onclick="morphAction(this, irInicio, { delay: 220 })">
             <span class="btn-label"><span>Volver al inicio</span></span>
             <span class="btn-loader"></span>
         </button>
@@ -1258,7 +1369,7 @@
             <div class="dj-panel-list" id="djBookingsList"></div>
         </div>
 
-        <button class="ghost-btn btn-morph" onclick="morphAction(this, cerrarPanelDJ, { delay: 160 })">
+        <button class="ghost-btn btn-morph" onclick="morphAction(this, cerrarPanelDJ, { delay: 220 })">
             <span class="btn-label">← Volver al inicio</span>
             <span class="btn-loader"></span>
         </button>
@@ -1269,6 +1380,25 @@
 <script>
     const WHATSAPP_BOOKING = '584248701904';
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz6tlP7TNfiFC5EQyOg4DSbaccXqdXRmH50uzmjU1P6MdslVyI4L_AdwCjCr-PpSTbU/exec';
+
+    const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const wait = (ms) => new Promise(r => setTimeout(r, prefersReducedMotion() ? 0 : ms));
+
+    let toastTimer = null;
+    function mostrarToast(msg) {
+        const el = document.getElementById('appToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('show');
+        void el.offsetWidth;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            el.classList.remove('show');
+        }, 2600);
+    }
 
     const reserva = {
         evento: '',
@@ -1300,26 +1430,31 @@
         if (!btn || btn.dataset.morphing === '1') return;
         const delay = opts.delay ?? 260;
         btn.dataset.morphing = '1';
+
+        // 3. Anticipation: 0.96 por 80ms antes de la acción
+        btn.classList.add('is-anticipating');
+        await wait(80);
+        btn.classList.remove('is-anticipating');
         btn.classList.add('is-loading');
+
         try {
             if (opts.async) {
                 await Promise.all([
                     Promise.resolve(fn()),
-                    new Promise(r => setTimeout(r, delay))
+                    wait(delay)
                 ]);
             } else {
-                await new Promise(r => setTimeout(r, delay));
+                await wait(delay);
                 fn();
             }
         } finally {
-            setTimeout(() => {
-                btn.classList.remove('is-loading');
-                delete btn.dataset.morphing;
-            }, 120);
+            await wait(120);
+            btn.classList.remove('is-loading');
+            delete btn.dataset.morphing;
         }
     }
 
-    function handleWhatsAppMorph(event, linkEl) {
+    async function handleWhatsAppMorph(event, linkEl) {
         if (linkEl.dataset.morphing === '1') {
             event.preventDefault();
             return;
@@ -1327,12 +1462,14 @@
         event.preventDefault();
         const href = linkEl.href;
         linkEl.dataset.morphing = '1';
+        linkEl.classList.add('is-anticipating');
+        await wait(80);
+        linkEl.classList.remove('is-anticipating');
         linkEl.classList.add('is-loading');
-        setTimeout(() => {
-            window.open(href, '_blank', 'noopener,noreferrer');
-            linkEl.classList.remove('is-loading');
-            delete linkEl.dataset.morphing;
-        }, 380);
+        await wait(300);
+        window.open(href, '_blank', 'noopener,noreferrer');
+        linkEl.classList.remove('is-loading');
+        delete linkEl.dataset.morphing;
     }
 
     window.addEventListener('load', async () => {
@@ -1346,7 +1483,7 @@
         setTimeout(() => {
             document.getElementById('splashScreen').classList.add('hide');
             if (esAccesoDJ) mostrarPantalla(6);
-        }, esAccesoDJ ? 400 : 1800);
+        }, esAccesoDJ ? 300 : 1200);
     });
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -1417,8 +1554,8 @@
         setTimeout(() => {
             if (callback) callback();
             curtain.classList.add('exit-up');
-            setTimeout(() => { curtain.classList.remove('active', 'exit-up'); }, 450);
-        }, 2000);
+            setTimeout(() => { curtain.classList.remove('active', 'exit-up'); }, 440);
+        }, 480);
     }
 
     function setNavActiva(clave) {
@@ -1428,7 +1565,8 @@
 
     function mostrarPantalla(num) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.getElementById('screen' + num).classList.add('active');
+        const target = document.getElementById('screen' + num);
+        target.classList.add('active');
         if (num === 0) setNavActiva('inicio');
         else if (num >= 1 && num <= 5) setNavActiva('reserva');
         else setNavActiva('');
@@ -1490,7 +1628,7 @@
 
     async function iniciarSesionDJ() {
         const inputPin = document.getElementById('djPinInput').value.trim();
-        if (!inputPin) { alert('Escribe tu clave del DJ.'); return; }
+        if (!inputPin) { mostrarToast('Escribe tu clave del DJ.'); return; }
         try {
             reservasDJ = await fetchReservasDJ(inputPin);
             pinDJ = inputPin;
@@ -1499,7 +1637,7 @@
             document.getElementById('djPanelDesc').innerText = 'Agrega, acepta, cancela o elimina fechas';
             renderPanelDJ();
         } catch (err) {
-            alert('Clave incorrecta o error conectando con el servidor.');
+            mostrarToast('Clave incorrecta o error de conexión.');
         }
     }
 
@@ -1510,7 +1648,7 @@
         const eventoVal = document.getElementById('djNuevoEvento').value.trim();
         const lugarVal = document.getElementById('djNuevoLugar').value.trim();
         const estadoVal = document.getElementById('djNuevoEstado').value;
-        if (!fechaVal) { alert('Selecciona una fecha para agregar.'); return; }
+        if (!fechaVal) { mostrarToast('Selecciona una fecha para agregar.'); return; }
         try {
             const payload = {
                 action: 'create',
@@ -1539,8 +1677,9 @@
             document.getElementById('djNuevoEvento').value = '';
             document.getElementById('djNuevoLugar').value = '';
             await refrescarReservasDJ();
+            mostrarToast('Fecha guardada en agenda.');
         } catch (err) {
-            alert('❌ ' + (err && err.message ? err.message : 'No se pudo agregar la fecha.'));
+            mostrarToast('❌ ' + (err && err.message ? err.message : 'No se pudo agregar la fecha.'));
         }
     }
 
@@ -1551,11 +1690,12 @@
             return;
         }
         const ordenadas = [...reservasDJ].sort((a, b) => Number(b.id) - Number(a.id));
-        cont.innerHTML = ordenadas.map(item => {
+        cont.innerHTML = ordenadas.map((item, idx) => {
             const estado = (item.estado || 'pendiente').toLowerCase();
             const badgeClase = estado === 'aceptada' ? 'status-aceptada' : estado === 'cancelada' ? 'status-cancelada' : 'status-pendiente';
+            const staggerIdx = Math.min(idx, 8);
             return `
-                <div class="booking-card">
+                <div class="booking-card" style="--stagger-i:${staggerIdx};">
                     <div class="booking-top">
                         <span class="booking-date">${item.fecha || '-'} • ${item.hora || ''}</span>
                         <span class="status-badge ${badgeClase}">${estado}</span>
@@ -1594,8 +1734,9 @@
                 if (!res.ok) throw new Error('No se pudo actualizar');
             }
             await refrescarReservasDJ();
+            mostrarToast(`Reserva marcada como ${nuevoEstado}.`);
         } catch (err) {
-            alert('❌ ' + (err && err.message ? err.message : 'No se pudo actualizar el estado de la reserva.'));
+            mostrarToast('❌ ' + (err && err.message ? err.message : 'No se pudo actualizar el estado.'));
         }
     }
 
@@ -1613,8 +1754,9 @@
                 if (!res.ok) throw new Error('No se pudo eliminar');
             }
             await refrescarReservasDJ();
+            mostrarToast('Reserva eliminada.');
         } catch (err) {
-            alert('❌ ' + (err && err.message ? err.message : 'No se pudo eliminar la reserva.'));
+            mostrarToast('❌ ' + (err && err.message ? err.message : 'No se pudo eliminar la reserva.'));
         }
     }
 
@@ -1721,7 +1863,7 @@
 
     function irPaso(paso) {
         if (paso === 2) {
-            if (!reserva.evento) { alert('Selecciona primero el tipo de evento.'); return; }
+            if (!reserva.evento) { mostrarToast('Selecciona primero el tipo de evento.'); return; }
             renderFechasElegidas();
             renderCalendario();
         }
@@ -1729,7 +1871,7 @@
             const ordenadas = obtenerFechasOrdenadas();
             const lugarVal = document.getElementById('lugar').value.trim();
             if (!ordenadas.length || !reserva.hora || !lugarVal) {
-                alert('Selecciona al menos una fecha en el calendario, la hora y el lugar.');
+                mostrarToast('Selecciona fecha, hora y lugar.');
                 return;
             }
             reserva.fechas = ordenadas;
@@ -1739,7 +1881,7 @@
         if (paso === 4) {
             const clienteVal = document.getElementById('cliente').value.trim();
             const telVal = document.getElementById('telefono').value.trim();
-            if (!clienteVal || !telVal) { alert('Escribe tu nombre y tu WhatsApp.'); return; }
+            if (!clienteVal || !telVal) { mostrarToast('Escribe tu nombre y tu WhatsApp.'); return; }
             reserva.cliente = clienteVal;
             reserva.telefono = telVal;
             document.getElementById('ticketHora').innerText = reserva.hora;
@@ -1756,8 +1898,13 @@
         const btn = document.getElementById('btnConfirmar');
         if (btn.dataset.morphing === '1') return;
         btn.dataset.morphing = '1';
-        btn.classList.add('is-loading');
         btn.disabled = true;
+
+        // 3. Anticipation: 0.96 por 80ms antes de confirmar
+        btn.classList.add('is-anticipating');
+        await wait(80);
+        btn.classList.remove('is-anticipating');
+        btn.classList.add('is-loading');
 
         const fechasOrdenadas = obtenerFechasOrdenadas();
         const payload = {
@@ -1792,12 +1939,13 @@
 
             lanzarCortina(() => {
                 mostrarPantalla(5);
+                mostrarToast('¡Reserva enviada! Pendiente por aprobación.');
                 btn.classList.remove('is-loading');
                 btn.disabled = false;
                 delete btn.dataset.morphing;
             }, 'RESERVANDO FECHAS...');
         } catch (error) {
-            alert('❌ ' + (error && error.message ? error.message : 'Error conectando con el servidor.'));
+            mostrarToast('❌ ' + (error && error.message ? error.message : 'Error conectando con el servidor.'));
             btn.classList.remove('is-loading');
             btn.disabled = false;
             delete btn.dataset.morphing;
