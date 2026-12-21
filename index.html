@@ -3,7 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>DJ Alex Guerra | Reserva tu Fecha</title>
+    <title>DJ Alex Guerra | Reserva tu Fecha en Anzoátegui</title>
+    <meta name="description" content="Shows de DJ open format, crossover y club para fiestas, bodas y locales en Barcelona, Lechería y Anzoátegui. Reserva tu fecha online.">
+
+    <!-- Open Graph / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mi-app-cf.github.io/Reservas-DJ-Alex-Guerra/">
+    <meta property="og:title" content="DJ Alex Guerra | Reserva tu Fecha en Anzoátegui">
+    <meta property="og:description" content="Shows de DJ open format, crossover y club para fiestas, bodas y locales en Barcelona, Lechería y Anzoátegui. Reserva tu fecha online.">
+    <meta property="og:image" content="https://mi-app-cf.github.io/Reservas-DJ-Alex-Guerra/og-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DJ Alex Guerra | Reserva tu Fecha en Anzoátegui">
+    <meta name="twitter:description" content="Shows de DJ open format, crossover y club para fiestas, bodas y locales en Barcelona, Lechería y Anzoátegui. Reserva tu fecha online.">
+    <meta name="twitter:image" content="https://mi-app-cf.github.io/Reservas-DJ-Alex-Guerra/og-preview.jpg">
+
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -19,7 +37,6 @@
             --danger: #ff4d5a;
             --warning: #ffb800;
 
-            /* Principios de animación */
             --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
             --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
             --stagger-step: 60ms;
@@ -73,7 +90,6 @@
             }
         }
 
-        /* 3. Anticipation: escala a 0.96 en press */
         .btn-morph {
             position: relative;
             overflow: hidden;
@@ -139,7 +155,6 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* 5. Overshoot (1.04 -> 1) + 1. Easing */
         .curtain {
             position: absolute;
             inset: 0;
@@ -328,7 +343,6 @@
             border-bottom: 2px solid var(--lime);
         }
 
-        /* 1. Easing + 4. Follow-through en contenido interno */
         .screen {
             display: none;
             flex: 1;
@@ -540,7 +554,6 @@
             flex-shrink: 0;
         }
 
-        /* 2. Stagger de 60ms para tarjetas y listas */
         .option-list {
             display: flex;
             flex-direction: column;
@@ -1016,7 +1029,6 @@
             justify-content: center;
         }
 
-        /* Toast con overshoot */
         .app-toast {
             position: absolute;
             left: 16px;
@@ -1048,7 +1060,6 @@
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* Respetar prefers-reduced-motion */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -1431,7 +1442,6 @@
         const delay = opts.delay ?? 260;
         btn.dataset.morphing = '1';
 
-        // 3. Anticipation: 0.96 por 80ms antes de la acción
         btn.classList.add('is-anticipating');
         await wait(80);
         btn.classList.remove('is-anticipating');
@@ -1900,7 +1910,6 @@
         btn.dataset.morphing = '1';
         btn.disabled = true;
 
-        // 3. Anticipation: 0.96 por 80ms antes de confirmar
         btn.classList.add('is-anticipating');
         await wait(80);
         btn.classList.remove('is-anticipating');
